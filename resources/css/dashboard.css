@@ -1,0 +1,121 @@
+.product-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+
+.card{
+  width: 90%;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.1);
+}
+
+.card .thumb{
+  aspect-ratio: 4/5;
+  width: 100%;
+  object-fit: cover;
+  background: #f3f3f3;
+}
+
+.card .body{
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.card .title{
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card .muted{
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.price{
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.card .controls{
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card select{
+  width: 100%;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  background: #fff;
+}
+
+.qty{
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.qty button{
+  background: transparent;
+  border: 0;
+  padding: 6px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.qty input{
+  width: 50px;
+  text-align: center;
+  border: 0;
+  font-size: 14px;
+}
+
+.card .btn{
+  padding: 10px;
+  width: 100%;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.card .btn:hover{
+  background: var(--accent-hover);
+}
+
+
+@media (max-width: 960px){
+  .product-grid{grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));}
+}
+@media (max-width: 640px){
+  .product-grid{grid-template-columns: 1fr;}
+}
